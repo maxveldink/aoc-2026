@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use aoc_2026::{input_path, read_input};
 
 const DAY: u8 = 1;
@@ -30,9 +32,22 @@ fn main() {
 }
 
 pub fn part1(input: &str) -> Option<u64> {
-    let _ = input;
-    // TODO: Solve Day 1, Part 1
-    None
+    let mut counts = HashMap::new();
+
+    input
+        .lines()
+        .for_each(|line| *counts.entry(line).or_insert(0) += 1);
+
+    let mut entries: Vec<_> = counts.into_iter().collect();
+    entries.sort_by_key(|a| std::cmp::Reverse(a.1));
+
+    Some(
+        entries
+            .into_iter()
+            .take(3)
+            .map(|(id, _count)| id.parse::<u64>().unwrap())
+            .product(),
+    )
 }
 
 pub fn part2(input: &str) -> Option<u64> {
