@@ -1,0 +1,7 @@
+[package]
+name = "aoc-2026"
+version = "0.1.0"
+edition = "2024"
+description = "Advent of Code 2026 solutions in Rust (with Lean 4)"
+
+[dependencies]

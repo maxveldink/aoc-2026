@@ -1,0 +1,14 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Personal AoC puzzle inputs (keep .gitkeep and *.example.txt)
+/inputs/*.txt
+!/inputs/*.example.txt
+
+# Lean 4 build/toolchain artifacts (for upcoming Lean proofs)
+/.lake/
+
+# Editor / OS clutter
+.DS_Store
+Thumbs.db
