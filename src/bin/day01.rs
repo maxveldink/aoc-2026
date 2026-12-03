@@ -51,9 +51,22 @@ pub fn part1(input: &str) -> Option<u64> {
 }
 
 pub fn part2(input: &str) -> Option<u64> {
-    let _ = input;
-    // TODO: Solve Day 1, Part 2
-    None
+    let mut counts = HashMap::new();
+
+    input
+        .lines()
+        .for_each(|line| *counts.entry(line).or_insert(0) += 1);
+
+    let mut entries: Vec<_> = counts.into_iter().collect();
+    entries.sort_by_key(|a| a.1);
+
+    Some(
+        entries
+            .into_iter()
+            .take(3)
+            .map(|(id, _count)| id.parse::<u64>().unwrap())
+            .product(),
+    )
 }
 
 #[cfg(test)]
