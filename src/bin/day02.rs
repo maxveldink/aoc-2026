@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use aoc_2026::{input_path, read_input};
 
 const DAY: u8 = 2;
@@ -57,30 +59,46 @@ fn color_index(c: char) -> u64 {
     }
 }
 
-pub fn part2(_input: &str) -> Option<u64> {
-    None
+pub fn part2(input: &str) -> Option<u64> {
+    let mut counts: HashMap<char, u64> = HashMap::new();
+    for c in input.trim().chars() {
+        *counts.entry(c).or_insert(0) += 1;
+    }
+
+    let mut distance = 0;
+    let mut last_seen = 'r';
+
+    // Once we pick the furthest available color, staying on that same color
+    // always gives distance 6 (the maximum possible), so we exhaust all of it.
+    while let Some((&next, &count)) = counts
+        .iter()
+        .max_by_key(|&(&c, _)| calculate_distance(c, last_seen))
+    {
+        distance += calculate_distance(next, last_seen) + (count - 1) * calculate_distance(next, next);
+        last_seen = next;
+        counts.remove(&next);
+    }
+
+    Some(distance)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    const EXAMPLE: &str = "\
-";
-
     #[test]
-    fn test_part1_example() {
-        if EXAMPLE.is_empty() {
-            return;
-        }
-        assert_eq!(part1(EXAMPLE), None);
+    fn test_part1_examples() {
+        assert_eq!(part1("obbvb"), Some(16));
+        assert_eq!(part1("roygbv"), Some(11));
+        assert_eq!(part1("vbgyor"), Some(30));
+        assert_eq!(part1("vvvvvv"), Some(35));
     }
 
     #[test]
-    fn test_part2_example() {
-        if EXAMPLE.is_empty() {
-            return;
-        }
-        assert_eq!(part2(EXAMPLE), None);
+    fn test_part2_examples() {
+        assert_eq!(part2("rybryb"), Some(32));
+        assert_eq!(part2("vrvbvg"), Some(33));
+        assert_eq!(part2("groovyyoyo"), Some(55));
+        assert_eq!(part2("roygbvroygbvroygbv"), Some(103));
     }
 }
